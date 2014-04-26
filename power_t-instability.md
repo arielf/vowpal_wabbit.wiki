@@ -192,3 +192,6 @@ total feature number = 23641588
 ```
 
 Is this a bug that can be fixed or an inevitable numeric instability case?
+
+
+![convergence vs divergence with slightly different --power_t](http://imgur.com/XqsABQ2)
