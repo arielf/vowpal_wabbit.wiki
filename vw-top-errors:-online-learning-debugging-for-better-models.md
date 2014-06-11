@@ -3,7 +3,7 @@
 `vw-top-errors` is a utility included with `vowpal-wabbit` (`utl/vw-top-errors` in the source tree).
 It is designed to help you in your quest for better models.
 
-`vw-top-errors` "debugs" the online learning process by pointing out unusual deviations from model convergence.
+`vw-top-errors` "debugs" the online learning process by pointing out unusual deviations from model convergence.  Generalization errors (performance on unseen data) don't usually spring out of the blue. Often there are hints of little problems and imperfections in earlier training.  These little imperfections might later manifest in larger numbers and magnitude after models are deployed.
 
 Many causes may lead to bad models.  Among them:
 
@@ -12,7 +12,7 @@ Many causes may lead to bad models.  Among them:
 * Pathological examples: outlier-valued features, or other random erroneous values
 * Incorrectly labeled examples
 
-The central idea of `vw-top-errors` is to help you quickly pinpoint any of the above or similar causes.  IOW: `vw-top-errors` simply shines a light on those examples and features that are most adverse to model convergence during online training.
+The central idea of `vw-top-errors` is to help you quickly pinpoint any of the above or similar causes.  IOW: `vw-top-errors` simply shines a light on those examples and features that are most adverse to model convergence during online training and which may become even more problematic after model deployment.  In short, `vw-top-errors` is an "online training anomaly detector" (Thanks Ben!)
 
 ### Usage:
 
