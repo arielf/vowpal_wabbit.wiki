@@ -16,11 +16,11 @@ The central idea of `vw-top-errors` is to help you quickly pinpoint any of the a
 
 ### An extreme "something has gone wrong" demonstration
 
-Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The red-line shows reasonable loss convergence under normal training (using defaults).  The blue line is a contrived learning sequence where `--power_t 0.9` was added deliberately to introduce instability in error convergence and throw the learning off-course.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was hit that made a **generally good** (and strong) feature, **invert its sign** and cause the learning process to proceed in reverse direction: un-learning, if you will.  
+Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The red-line shows reasonable loss convergence under normal training (using defaults).  The blue line is a contrived learning sequence where `--power_t 0.9` was added deliberately to introduce instability in error convergence and throw the learning off-course.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was hit that made a _*generally good*_ (and strong) feature, _*invert its sign*_ and cause the learning process to proceed in reverse direction: un-learning, if you will.  
 
 ![convergence vs divergence with high --power_t](http://i.imgur.com/XqsABQ2.png?1)
 
-Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire.
+Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire allowing the user to fix the issue (a too high `--power_t`)
 
 
 ### Usage:
@@ -33,7 +33,7 @@ To use `vw-top-errors` simply prepend it to your `vw` training command.  For exa
 
 `vw-top-errors` runs two training passes:
 
-The 1st pass looks at the largest *N* deviations in loss convergence.  Those top *N* examples which are making the loss jump in unexpected ways, will be recorded.
+The 1st pass looks at the largest *N* deviations in loss convergence.  Those top *N* examples which make the loss jump in unexpected ways, will be recorded.
 
 In the 2nd pass, `vw-top-errors` audits the learning process with `-a` (audit) to single out the notable features in the deviant examples it captured in the 1st pass.
 
