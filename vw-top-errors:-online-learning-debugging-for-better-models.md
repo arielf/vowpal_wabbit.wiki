@@ -101,4 +101,10 @@ f^t10                   0.483964    16450
 
 Generally, the biggest jumps in error happen close to the beginning of training (examples number 17 and 21 above).  This is because the model has not yet learned enough.  This particular data-set has over 70,000 examples so very early deviations should be discounted.
 
-Examples `16450` and `31554` are very different.  They come late in the process, and make the loss jump in unusual ways.  Looking deeper into these examples, hints further at the reason.  *INDL* is an India ETF which is unusually volatile due to its 3x leverage.  It is possible that we have some bad data about *INDL* for a couple of dates (`2013-08-21` and `2013-11-05`), or there was some news related to the India stock market which made the *INDL* ETF move in unusual/extreme ways in these particular dates.  This is exactly what `vw-top-error` was designed for.  We now know what to look into.  If the data is bad, we can fix it.  If the moves are genuine, we can try further to understand why.  In the end we may decide to stop including 3x-leveraged ETFs in the data-set because of their unusual adverse effect on modeling.  Whatever we do, `vw-top-errors` helped us gain a quick insight into the causes of unusual "bumps" in the online learning process.
+Examples `16450` and `31554` are very different.  They come late in the process, and make the loss jump in unusual ways.  Looking deeper into these examples, hints further at the reason.  *INDL* is an India ETF which is unusually volatile due to its 3x leverage.  It is possible that we have some bad data about *INDL* for a couple of dates (`2013-08-21` and `2013-11-05`), or there was some news related to the India stock market which made the *INDL* ETF move in unusual/extreme ways in these particular dates.
+
+This is exactly what `vw-top-error` was designed for.  We now know what to look into.  If the data is bad, we can fix it.  If the moves are genuine, we can try further to understand why.
+
+As an example, after inspection we may decide to stop including 3x-leveraged ETFs in the data-set, because of their unusual adverse effect on modeling.
+
+Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into the causes of unusual "bumps" in the online learning process.
