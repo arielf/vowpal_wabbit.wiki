@@ -23,12 +23,12 @@ To use `vw-top-errors` simply prepend it to your `vw` training command.  For exa
 
 The 1st pass looks at the largest *N* deviations in loss convergence.  Those top *N* examples which are making the loss jump in unexpected ways, will be recorded.
 
-In the 2nd pass, `vw-top-errors` audits the learning process with `-a` to single out the notable features in the deviant examples it captured in the 1st pass.
+In the 2nd pass, `vw-top-errors` audits the learning process with `-a` (audit) to single out the notable features in the deviant examples it captured in the 1st pass.
 
 
 ### Usage
 
-Calling `vw-top-error` without any arguments will give a detailed usage message.
+Calling `vw-top-errors` without any arguments will give a detailed usage message.
 
 ```
 $ vw-top-errors
@@ -55,9 +55,9 @@ Usage: vw-top-errors [options] [args] vw <vw-training-arguments>...
 
 ### Actual example
 
-Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.
+Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year.
 
-The `4` and `3` arguments are optional.  `4` is the number of examples (top N deviant examples) we want to look into, and `3` is the number of top features in these top examples.
+The `4` and `3` arguments are optional.  `4` is the number of examples (top N deviant examples) we want to look into, and `3` is the number of top-weighted features in these top examples which we would like to inspect.
 
 ```
 $ vw-top-errors 4 3 vw --loss_function quantile -d f5-252.tt.gz
@@ -104,4 +104,4 @@ f^t10                   0.483964    16450
 
 Generally, the biggest jumps in error happen close to the beginning of training (examples number 17 and 21 above).  This is because the model has not yet learned enough.  This particular data-set has over 70,000 examples so very early deviations should be discounted.
 
-Examples 16450 and 31554 are very different.  They come late in the process, and make the loss jump in unusual ways.  Looking deeper into these examples, hints further at the reason.  *INDL* is an India ETF which is very volatile due to its 3x leverage.  Either we have bad data on a couple of days  2013-08-21 and 2013-11-05, or there was some news which made the ETF move in unusual/extreme ways in these particular days.  This is exactly what `vw-top-error` was designed for.  We now know what to look into.  If the data is bad, we can fix it.  If the moves are genuine, we can try further to understand why.
+Examples `16450` and `31554` are very different.  They come late in the process, and make the loss jump in unusual ways.  Looking deeper into these examples, hints further at the reason.  *INDL* is an India ETF which is unusually volatile due to its 3x leverage.  Either we have bad data on a couple of days  2013-08-21 and 2013-11-05, or there was some news related to the India stock market which made the ETF move in unusual/extreme ways in these particular days.  This is exactly what `vw-top-error` was designed for.  We now know what to look into.  If the data is bad, we can fix it.  If the moves are genuine, we can try further to understand why, or we may decide to stop including 3x-leveraged ETFs in the data-set because of their unusual adverse effect on modeling.
