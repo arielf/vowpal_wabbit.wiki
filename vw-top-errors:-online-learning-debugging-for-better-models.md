@@ -20,7 +20,7 @@ Here's an extreme example of online-learning gone wrong. This is a spam/ham bina
 
 ![convergence vs divergence with high --power_t](http://i.imgur.com/XqsABQ2.png?1)
 
-Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire allowing the user to realize the problem and fix the issue.   The user removed the too high `--power_t` and switched back to default.  The result was the red-line showing good loss convergence with no surprises.  In addition, the user noticed that the feature which threw the learning off-course was a `<font face="Verdana" ...>` tag presence in the email.  The user considered this fact and has decided to remove this feature from modeling. 
+Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire allowing the user to realize the problem and fix the issue.   The user removed the too high `--power_t` and switched back to default.  The result was the red-line showing good loss convergence with no surprises.  In addition, the user noticed that the feature which threw the learning off-course was a `<font face="Verdana" ...>` tag presence in the email.  The user considered this fact and has decided to remove this feature from modeling.  Both of these actions helped induce smoother convergence, less unexpected surprises, and better generalization error after model deployment.
 
 ### Usage:
 
