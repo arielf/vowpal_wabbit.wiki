@@ -14,6 +14,15 @@ Many causes may lead to bad models.  Among them:
 
 The central idea of `vw-top-errors` is to help you quickly pinpoint any of the above or similar causes.  IOW: `vw-top-errors` simply shines a light on those examples and features that are most adverse to model convergence during online training and which may become even more problematic after model deployment.  In short, `vw-top-errors` is an "online training anomaly detector" (Thanks Ben!)
 
+### An extreme "something has gone wrong" picture
+
+Here's an extreme example of learning gone wrong. This is a spam/ham binary classification data-set.  The red-line shows reasonable loss convergence under normal training (using defaults).  The blue line is a contrived learning sequence where `--power_t 0.9` was added to introduce instability in error convergence.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was hit that made a generally good (and strong) feature, invert its sign and cause the learning process to invert and proceed in reverse direction: un-learning, if you will.  
+
+![convergence vs divergence with high --power_t](http://i.imgur.com/XqsABQ2.png?1)
+
+Looking at such a sequence with `vw-top-errors` should pinpoint the exact feature and example number where learning starts going haywire.
+
+
 ### Usage:
 
 To use `vw-top-errors` simply prepend it to your `vw` training command.  For example:
