@@ -1,7 +1,7 @@
 ### Introduction
 
 `vw-top-errors` is a utility included with *vowpal wabbit* (`utl/vw-top-errors` in the source tree).
-It is designed to help you design better models.
+Its purpose is to help you *design better models*.
 
 `vw-top-errors` "debugs" the online learning process by pointing out unusual deviations from model convergence.  In the author's experience, generalization errors (bad performance on unseen data) don't normally spring out of the blue. Often there are hints of problems and imperfections, albeit small, in earlier training.  These little imperfections might later manifest in larger numbers and magnitude after models are deployed so catching them earlier can help steer you in the right direction.
 
@@ -12,11 +12,11 @@ Many causes may lead to bad models.  Among them:
 * Pathological examples: outlier-valued features; other random erroneous values
 * Incorrectly labeled examples
 
-The central idea of `vw-top-errors` is to help you quickly pinpoint any of the above.  IOW: `vw-top-errors`  shines a light on those examples and features that are most adverse to model convergence during online training and which may become even more problematic after model deployment.  In short, `vw-top-errors` is an "online training anomaly detector" (Thanks Ben!)
+The central idea of `vw-top-errors` is to help you *quickly pinpoint any of the above*.  IOW: `vw-top-errors`  shines a light on those examples and features that are most adverse to model convergence during online training and which may become even more problematic after model deployment.  In short, `vw-top-errors` is an "online training anomaly detector" (Thanks Ben!)
 
 ### An extreme "something has gone wrong" demonstration
 
-Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The red-line shows reasonable loss convergence under normal training (using defaults).  The blue line is a contrived learning sequence where `--power_t 0.9` was added deliberately to introduce instability in error convergence and throw the learning off-course.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was hit that made a _*generally good*_ (and strong) feature, _*invert its sign*_ and cause the learning process to proceed in reverse direction: un-learning, if you will.  
+Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The red-line shows reasonable loss convergence under normal training (using defaults).  The blue line is a learning sequence where `--power_t 0.9` was added.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was encountered, which made a _*generally good*_ (and strong) feature, _*invert its sign*_ and cause the learning process to proceed in reverse direction: un-learning, if you will.  
 
 ![convergence vs divergence with high --power_t](http://i.imgur.com/XqsABQ2.png?1)
 
