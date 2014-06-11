@@ -25,9 +25,6 @@ The 1st pass looks at the largest *N* deviations in loss convergence.  Those top
 
 In the 2nd pass, `vw-top-errors` audits the learning process with `-a` (audit) to single out the notable features in the deviant examples it captured in the 1st pass.
 
-
-### Usage
-
 Calling `vw-top-errors` without any arguments will give a detailed usage message.
 
 ```
