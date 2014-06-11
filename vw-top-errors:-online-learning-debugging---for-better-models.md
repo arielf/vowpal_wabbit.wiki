@@ -1,8 +1,9 @@
 ### Introduction
 
-`vw-top-errors` is a utility designed to help you in your quest for better models.
+`vw-top-errors` is a utility included with `vowpal-wabbit` (`utl/vw-top-errors` in the source tree).
+It is designed to help you in your quest for better models.
 
-It "debugs" the online learning process by pointing out unusual deviations from model convergence.
+`vw-top-errors` "debugs" the online learning process by pointing out unusual deviations from model convergence.
 
 Many causes may lead to bad models.  Among them:
 
