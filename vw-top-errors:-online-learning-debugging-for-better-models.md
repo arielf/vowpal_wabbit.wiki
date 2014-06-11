@@ -16,12 +16,11 @@ The central idea of `vw-top-errors` is to help you to **quickly pinpoint any of 
 
 ### An extreme "something has gone wrong" demonstration
 
-Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The blue line is a learning sequence where `--power_t 0.9` was used.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was encountered, which made a _**generally good**_ (and strong) feature, _**invert its sign**_ and cause the learning process to proceed in reverse direction: un-learning, if you will.  
+Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The blue line is a learning sequence where `--power_t 0.9` was used.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was encountered, which made a _**mostly good**_ (and strong) feature, _**invert its sign**_ and cause the learning process to proceed in reverse direction: un-learning, if you will.  
 
 ![convergence vs divergence with high --power_t](http://i.imgur.com/XqsABQ2.png?1)
 
-Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire allowing the user to realize the problem and fix the issue.   The user removed the too high `--power_t` and switched back to default.  The result was the red-line showing good loss convergence with no surprises.
-
+Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire allowing the user to realize the problem and fix the issue.   The user removed the too high `--power_t` and switched back to default.  The result was the red-line showing good loss convergence with no surprises.  In addition, the user noticed that the feature which threw the learning off-course was a `<font face="Verdana" ...>` tag presence in the email.  The user considered this fact and has decided to remove this feature from modeling. 
 
 ### Usage:
 
