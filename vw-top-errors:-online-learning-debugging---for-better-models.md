@@ -2,6 +2,8 @@
 
 `vw-top-errors` is a utility designed to help you in your quest for better models.
 
+It "debugs" the online learning process by pointing out unusual deviations from model convergence.
+
 Many causes may lead to bad models.  Among them:
 
 * A bad choice of features (e.g. including noisy irrelevant features in the train-set)
@@ -9,7 +11,7 @@ Many causes may lead to bad models.  Among them:
 * Pathological examples: outlier-valued features, or other random erroneous values
 * Incorrectly labeled examples
 
-The central idea of `vw-top-errors` is to help you quickly pin-point any of the above or similar.  IOW: `vw-top-errors` simply shines a light on those examples and features that are most adverse to model convergence during online training.
+The central idea of `vw-top-errors` is to help you quickly pinpoint any of the above or similar causes.  IOW: `vw-top-errors` simply shines a light on those examples and features that are most adverse to model convergence during online training.
 
 ### Usage:
 
