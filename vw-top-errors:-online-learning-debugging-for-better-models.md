@@ -2,31 +2,61 @@
 
 `vw-top-errors` is a utility designed to help you in your quest for better models.
 
-Many causes can lead to bad models. Among them:
+Many causes may lead to bad models.  Among them:
 
-* A bad choice of features (e.g. including a noisy, irrelevant feature in the train-set)
-* Bad feature engineering (feature encoding) - a bug in the process extracting the features
-* Pathological examples (with outlier features, or other erroneous values)
+* A bad choice of features (e.g. including noisy irrelevant features in the train-set)
+* Bad feature engineering (feature encoding); a flaw in the process extracting or generating the features from initial data
+* Pathological examples: outlier-valued features, or other random erroneous values
 * Incorrectly labeled examples
 
-The central idea of `vw-top-errors` is to help you quickly pin-point any of the above.
+The central idea of `vw-top-errors` is to help you quickly pin-point any of the above or similar.  IOW: `vw-top-errors` simply shines a light on those examples and features that are most adverse to model convergence during online training.
 
 ### Usage:
 
-To use `vw-top-errors` simply prepend it to your training-command.  Example:
+To use `vw-top-errors` simply prepend it to your `vw` training command.  For example:
 
 ```
-    vw-top-errors vw [vw-options] trainset-file
+    vw-top-errors  vw [vw-options...] trainset-file
 ```
 
 `vw-top-errors` runs two training passes:
 
-The 1st pass, look at deviations in loss convergence.  Examples which are making the loss jump in unexpected ways, will be recorded.
+The 1st pass looks at the largest *N* deviations in loss convergence.  Those top *N* examples which are making the loss jump in unexpected ways, will be recorded.
 
-In the 2nd pass, `vw-top-errors` audits the learning process with `-a` to single out the notable features in the deviant examples.
+In the 2nd pass, `vw-top-errors` audits the learning process with `-a` to single out the notable features in the deviant examples it captured in the 1st pass.
 
-### Example
-Here's an example of running `vw-top-errors` invocation and output on a stock-market (ETF) dataset.
+
+### Usage
+
+Calling `vw-top-error` without any arguments will give a detailed usage message.
+
+```
+$ vw-top-errors
+Expecting a 'vw' argument followed by training-args
+Usage: vw-top-errors [options] [args] vw <vw-training-arguments>...
+
+    Will run 2 passes:
+    1) Learning with --progress 1: catch the biggest errors
+    2) Learning with --audit: intercept the biggest errors
+       and print their highest weights.
+
+    vw-top-errors options (must precede the 'vw' and its args):
+        -s      Use sum-of-weights instead of mean-of-weights
+                in 'top adverse features' summary
+        -v      verbose
+
+    vw-top-errors args (must precede the 'vw' and its args):
+        <TopN>          Integer: how many (top error) examples to print
+                        (Default: 5)
+        <TopWeights>    Integer: how many top weights to print for each
+                        (top error) example
+                        (Default: 10)
+```
+
+### Actual example
+
+Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.
+
 The `4` and `3` arguments are optional.  `4` is the number of examples (top N deviant examples) we want to look into, and `3` is the number of top features in these top examples.
 
 ```
@@ -72,6 +102,6 @@ f^t10                   0.483964    16450
 
 ### Interpreting the results
 
-Generally, the biggest jumps in error happen at the beginning of training (examples number 17 and 21 above).  This is because the model has not yet learned enough.  These should be discounted.
+Generally, the biggest jumps in error happen close to the beginning of training (examples number 17 and 21 above).  This is because the model has not yet learned enough.  This particular data-set has over 70,000 examples so very early deviations should be discounted.
 
-Examples 16450 and 31554 are very different.  They come late in the process, and make the loss jump in unusual ways.  Looking deeper into these examples, hints further at the reason.  INDL is an India ETF which is very volatile.  Either we have bad data on a couple of days  2013-08-21 and 2013-11-05, or there was some news which made the ETF move in very unusual ways in these days.  This is exactly what `vw-top-error` was designed for.  We now know what to look into.  If the data is bad, we can fix it.  If the moves are genuine, we can try further to understand why.
+Examples 16450 and 31554 are very different.  They come late in the process, and make the loss jump in unusual ways.  Looking deeper into these examples, hints further at the reason.  *INDL* is an India ETF which is very volatile due to its 3x leverage.  Either we have bad data on a couple of days  2013-08-21 and 2013-11-05, or there was some news which made the ETF move in unusual/extreme ways in these particular days.  This is exactly what `vw-top-error` was designed for.  We now know what to look into.  If the data is bad, we can fix it.  If the moves are genuine, we can try further to understand why.
