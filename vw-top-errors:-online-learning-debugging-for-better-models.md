@@ -18,18 +18,18 @@ The central idea of `vw-top-errors` is to help you to **quickly pinpoint any of 
 
 ### An extreme "something has gone wrong" demonstration
 
-Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The blue line is a learning sequence where `--power_t 0.9` was used.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was encountered, which made a _**mostly good**_ (and strong) feature, _**invert its sign**_ and cause the learning process to proceed in reverse direction: un-learning, if you will.  
+Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The blue line shows progressive mean-loss over a learning sequence where `--power_t 0.9` was used.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was encountered, which made a _**mostly good**_ (and strong) feature, _**invert its sign**_ and cause the learning process to proceed in reverse direction: un-learning, if you will.  
 
 ![convergence vs divergence with high --power_t](http://i.imgur.com/XqsABQ2.png?1)
 
-Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire allowing the user to realize the problem and fix the issue.   The user removed the too high `--power_t` and switched back to default.  The result was the red-line showing good loss convergence with no surprises.  In addition, the user noticed that the feature which threw the learning off-course was a `<font face="Verdana" ...>` tag presence in the email.  The user considered this fact and has decided to remove this feature from modeling.  Both of these actions helped induce smoother convergence, less unexpected surprises, and better generalization error after model deployment.
+Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire allowing the user to realize the problem and fix the issue.   The user removed the too high `--power_t` and switched back to default.  The result was the red-line showing good loss convergence with no surprises.  In addition, the user noticed that the feature which threw the learning off-course was a `<font face="Verdana" ...>` HTML tag presence in the email.  The user considered this fact and has decided to remove this too generic and common HTML tag (which tends to appear both in spams and hams) from modeling.  Both of these actions helped induce smoother convergence, less unexpected surprises, and better generalization error after model deployment.
 
 ### Usage:
 
-To use `vw-top-errors` simply prepend it to your `vw` training command.  For example:
+To use `vw-top-errors` simply prepend `vw-top-errors` to your `vw` training command.  For example:
 
 ```
-    vw-top-errors  vw [vw-options...] trainset-file
+    vw-top-errors  vw [vw-options...] training-set-file
 ```
 
 `vw-top-errors` runs two training passes:
@@ -38,7 +38,7 @@ The 1st pass looks at the largest *N* deviations in loss convergence.  Those top
 
 In the 2nd pass, `vw-top-errors` audits the learning process with `-a` (audit) to single out the notable features in the deviant examples it captured in the 1st pass.
 
-Calling `vw-top-errors` without any arguments will give a detailed usage message.
+Calling `vw-top-errors` without any arguments, prints a detailed usage message.
 
 ```
 $ vw-top-errors
@@ -63,11 +63,11 @@ Usage: vw-top-errors [options] [args] vw <vw-training-arguments>...
                         (Default: 10)
 ```
 
-### Actual example
+### Full run example, with output
 
-Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year.
+Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year.  You may find a similar, older and less clean data-set in the `vw` source tree at: `test/train-sets/0002.dat`
 
-The `4` and `3` arguments are optional.  `4` is the number of examples (top N deviant examples) we want to look into, and `3` is the number of top-weighted features in these top examples which we would like to inspect.
+The `4` and `3` arguments are optional.  `4` is the number of examples (top N deviant examples) we want to look into, and `3` is the number of top-weighted features in these top examples which we would like to inspect.  They are used here for the sake of output brevity.
 
 ```
 $ vw-top-errors 4 3 vw --loss_function quantile -d f5-252.tt.gz
