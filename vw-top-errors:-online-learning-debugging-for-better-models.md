@@ -129,8 +129,9 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 * There's a dearth of literature on the practice of how to "debug data", and by extension how to create better models
 * Outside of the very generic "data visualization" approach, there are no ML "debuggers" I'm aware of, or standard tools to look at model quality beyond end-performance results
 * Machine learning practitioners tend to focus on the end results (AUC, Accuracy, Precision, Recall, F2 measure, Test loss) rather than on issues in the *process of learning*
-* Machine learning practitioners use a lot of trial-and-error -- to see how it affects the end result -- as opposed to a focused approach to debugging data by finding the core causes of imperfection
-* Online learning presents a unique opportunity to probe deep into the learning process instance by instance to gain insight 
+* Machine learning practitioners use a lot of trial-and-error -- to see how it affects the end result -- as opposed to a focused approach to debugging data by finding the core causes of model imperfection
+* Generalization error is generally viewed as a fait-accompli, and models are usually viewed as imperfect (which is true) but this leads to a defeatist as-is acceptance of models even though they can be easily further improved.
+* Online learning presents a unique opportunity to probe deep into the learning process instance by instance to gain insight into the imperfections that are inherent in the model
 * Generalization errors rarely appear out of the blue. Often they are preceded by somewhat or partly simliar "bad examples" in the training set.
 * These "bad examples" appear as bumps (slight disagreements wih the current model) on the training loss convergence chart.
-* `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them
+* `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them.  These features can be good and genuine (lone dissenters that should be nevertheless considered) or they might happen to be bona-fide bugs in feature selection, encoding, or the data itself.
