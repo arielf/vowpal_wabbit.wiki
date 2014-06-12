@@ -1,3 +1,5 @@
+*By:* _Ariel Faigon_
+
 ### Introduction
 
 `vw-top-errors` is a utility included with **vowpal wabbit** (`utl/vw-top-errors` in the source tree).
@@ -123,10 +125,12 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 ### Key take-aways
 
 * Debugging data (and models) is considered generally hard
-* There's a dearth of literature on the practice of how to debug data, and by extension how to create better models
-* Outside of the very generic "visualization" tool, there are no ML "debuggers" or standard tools to look beyond end performance results
-* ML practitioners tend to focus on the end results (AUC, Accuracy, Precision, Recall, F2 measure, Test loss) rather than on issues in the *process of learning*
-* ML practitioners use a lot of trial-and-error -- to see how it affects the end result -- as opposed to a focused approach to debugging data by finding the core causes of imperfection
+* Many types of models, especially those with a very large number of input features tend to be opaque with little human-level explanatory basis
+* There's a dearth of literature on the practice of how to "debug data", and by extension how to create better models
+* Outside of the very generic "data visualization" approach, there are no ML "debuggers" I'm aware of, or standard tools to look at model quality beyond end-performance results
+* Machine learning practitioners tend to focus on the end results (AUC, Accuracy, Precision, Recall, F2 measure, Test loss) rather than on issues in the *process of learning*
+* Machine learning practitioners use a lot of trial-and-error -- to see how it affects the end result -- as opposed to a focused approach to debugging data by finding the core causes of imperfection
+* Online learning presents a unique opportunity to probe deep into the learning process instance by instance to gain insight 
 * Generalization errors rarely appear out of the blue. Often they are preceded by somewhat or partly simliar "bad examples" in the training set.
 * These "bad examples" appear as bumps (slight disagreements wih the current model) on the training loss convergence chart.
 * `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them
