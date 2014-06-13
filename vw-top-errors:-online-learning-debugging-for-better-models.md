@@ -139,4 +139,5 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 * Online learning presents a unique opportunity to probe deep into the learning process instance by instance to gain insight into the imperfections that are inherent in the model
 * Generalization errors rarely appear out of the blue. Often they are preceded by somewhat or partly simliar "bad examples" in the training set.
 * These "bad examples" appear as bumps (slight disagreements with the current model) on the training loss convergence chart.
+* "dissenting" examples" are often good.  They may indicate earlier over-fitting, or something specific, and very interesting in the data, that is worth investigating and pursuing rather than correcting.
 * `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them.  These features may be good and genuine (lone dissenters that should, nevertheless, be considered), a real shift in regime (non-stationary data), or bona-fide bugs in feature selection, encoding, or the data itself.
