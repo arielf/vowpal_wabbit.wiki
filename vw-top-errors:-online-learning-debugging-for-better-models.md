@@ -20,7 +20,7 @@ The central idea of `vw-top-errors` is to help you to **quickly pinpoint any of 
 
 ### Spam classifier w/ a "bad" example: an extreme "something has gone wrong" demonstration
 
-Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The blue line shows progressive mean-loss over a learning sequence where `--power_t 0.9` was used.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was encountered, which made a mostly good (and strong), so far, feature, _**invert its sign**_ and cause the learning process to proceed in reverse direction: un-learning, if you will.
+Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The blue line shows progressive mean-loss over a learning sequence where `--power_t 0.9` was used.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards over-weighting old examples, and under-weighting new ones. At some point during learning, a "bad example" was encountered, which made a mostly good (and strong), so far, feature, _**invert its sign**_ and cause the learning process to proceed in reverse direction: un-learning, if you will.
 
 ![convergence vs divergence with high --power_t](http://i.imgur.com/XqsABQ2.png?1)
 
