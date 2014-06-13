@@ -15,6 +15,7 @@ Many root causes may lead to bad models.  Among them:
 * Bad feature engineering (feature encoding); a flaw in the process extracting or generating the features from initial data
 * Pathological examples: outlier-valued features; other random erroneous values
 * Incorrectly labeled examples
+* Bad tuning: sub-optimal hyper-parameters used in the learning process leading to over or under fitting
 
 The central idea of `vw-top-errors` is to help you to **quickly pinpoint any of the above**.  IOW: `vw-top-errors`  shines a light on those examples and features that are most adverse to model convergence during online training and which may become even more problematic after model deployment.  In short, `vw-top-errors` is an "online training anomaly detector" (Thanks Ben!)
 
