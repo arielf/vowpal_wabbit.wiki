@@ -1,4 +1,4 @@
-*By:* _Ariel Faigon_
+*By:* _Ariel Faigon_, April-June 2014
 
 ### Introduction
 
@@ -16,7 +16,7 @@ Many causes may lead to bad models.  Among them:
 
 The central idea of `vw-top-errors` is to help you to **quickly pinpoint any of the above**.  IOW: `vw-top-errors`  shines a light on those examples and features that are most adverse to model convergence during online training and which may become even more problematic after model deployment.  In short, `vw-top-errors` is an "online training anomaly detector" (Thanks Ben!)
 
-### An extreme "something has gone wrong" demonstration
+### Spam classifier w/ a "bad" example: an extreme "something has gone wrong" demonstration
 
 Here's an extreme example of online-learning gone wrong. This is a spam/ham binary classification data-set.  The blue line shows progressive mean-loss over a learning sequence where `--power_t 0.9` was used.  Obviously `--power_t` was ratcheted up too much (from the default `0.5` to `0.9`). As a result, learning was heavily biased towards discounting old examples, and over-weighting new ones. At some point during learning, a "bad example" was encountered, which made a mostly good (and strong), so far, feature, _**invert its sign**_ and cause the learning process to proceed in reverse direction: un-learning, if you will.
 
@@ -63,9 +63,9 @@ Usage: vw-top-errors [options] [args] vw <vw-training-arguments>...
                         (Default: 10)
 ```
 
-### Full run example, with output
+### ETF data-set: non-stationary data - full run example, with output
 
-Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year.  You may find a similar, older and less clean data-set in the `vw` source tree at: `test/train-sets/0002.dat`
+Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`
 
 The `4` and `3` arguments are optional.  `4` is the number of examples (top N deviant examples) we want to look into, and `3` is the number of top-weighted features in these top examples which we would like to inspect.  They are used here for the sake of output brevity.
 
@@ -108,15 +108,15 @@ Constant                0.508252    58042 58327 57757 30967
 f^t10                   0.469641    58327 58042 57757
 ```
 
-### Interpreting the results
+### ETF data-set: interpreting the results
 
 Generally, the biggest jumps in error happen close to the beginning of training, vw-top-error compensates for this by looking at the _relative_ jump in error (`since_last_loss / average_loss`). This particular data-set has over 70,000 examples.  The biggest jumps happen to be after the 50,000 examples mark when he overall mean loss is small.  Note that too many jumps near the end of learning may be an indication of either some over-fit, or a real change in data (non-stationary conditions).
 
-All 4 examples captured by `vw-top-errors` make the loss jump in unusual ways, in this case the relative error is about 20x.  Looking deeper into these examples, hints further at the reason.  *INDL* is an India ETF which is unusually volatile due to its 3x leverage.  3 of the 4 dates in which large anomalies occur, are consecutive (March 24-26, 2014). Could we have some bad data for *INDL* for these few dates in March 2014?  Checking the data refutes this hypothesis, the data looks correct.  Looking at the INDL chart around March 24-26 reveals something entirely different. It seems like there was some "news" (or more likely: early poll results) related to the India stock market which made the *INDL* ETF break out of its range in an unusual/extreme way.  We now know (but may have not realized then) that India's political landscape was about to change in a dramatic way with the landslide election of *Narendra Modi* in mid May. This breakout detected by `vw-top-errors` turned out to be a genuine precursor to a much larger move up, about a month and a half later once the new India reality became broad and common knowledge.
+All 4 examples captured by `vw-top-errors` make the loss jump in unusual ways, in this case the relative error is about 20x.  Looking into these examples helps makes sense of the jump.  All 4 anomalous examples have **INDL** as the ETF symbol.  *INDL* is a Direxion family, India ETF which is unusually volatile due to its 3x leverage.  3 of the 4 dates in which large anomalies occur, are consecutive (March 24-26, 2014). Could we have some bad data for *INDL* for these few dates in March 2014?  Checking the data refutes this hypothesis, the data looks correct and consistent across sources.  Looking at the INDL chart around March 24-26 reveals something entirely different. It seems like there was some "news" (or more likely: early poll results) related to the India stock market which made the *INDL* ETF break out of its range (and downward monthly channel) in an unusual/extreme way.  We now know (but may have not realized then) that India's political landscape was about to change in a dramatic way with the landslide election of *Narendra Modi* in mid May. This breakout detected by `vw-top-errors` turned out to be a genuine precursor to a much larger move up, about a month and a half later once the new India reality became broad and common knowledge.
 
 So in this particular case, unlike in the spam example above, we have a genuine and remarkable case of non-stationary data.
 
-This is exactly what `vw-top-errors` was designed for.  We now know what to look into.  If the data is bad, we can fix it.  If the moves are genuine, we can try further to understand why which can lead to new insights.
+This is exactly what `vw-top-errors` was designed for.  It tells us what "doesn't look normal", and by extension what should we look into.  If the data is bad, we can fix it.  If the moves are genuine, we can try further to understand why, which can lead to new insights.
 
 After inspection and investigation, we may decide to stop including 3x-leveraged ETFs in the data-set, because of their unusual adverse effect on modeling, or we may decide to leave them in, and start paying special attention to their genuine break-outs or break-downs.  Such early break-outs or break-downs seem to precede much larger moves in sectors or country ETFs.
 
@@ -125,7 +125,7 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 ### Key take-aways
 
 * Debugging data (and models) is considered generally hard
-* Many types of models, especially those with a very large number of input features tend to be opaque with little human-level explanatory basis
+* Many types of models, especially those with a very large number of input features tend to be opaque and have little or no human-level explanatory basis
 * There's a dearth of literature on the practice of how to "debug data", and by extension how to create better models
 * Outside of the very generic "data visualization" approach, there are no ML "debuggers" I'm aware of, or standard tools to look at model quality beyond end-performance results
 * Machine learning practitioners tend to focus on the end results (AUC, Accuracy, Precision, Recall, F2 measure, Test loss) rather than on issues in the *process of learning*
@@ -134,4 +134,4 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 * Online learning presents a unique opportunity to probe deep into the learning process instance by instance to gain insight into the imperfections that are inherent in the model
 * Generalization errors rarely appear out of the blue. Often they are preceded by somewhat or partly simliar "bad examples" in the training set.
 * These "bad examples" appear as bumps (slight disagreements with the current model) on the training loss convergence chart.
-* `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them.  These features may be good and genuine (lone dissenters that should, nevertheless, be considered) or they might happen to be bona-fide bugs in feature selection, encoding, or the data itself.
+* `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them.  These features may be good and genuine (lone dissenters that should, nevertheless, be considered), a real shift in regime (non-stationary data), or bona-fide bugs in feature selection, encoding, or the data itself.
