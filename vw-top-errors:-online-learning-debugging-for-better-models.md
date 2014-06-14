@@ -83,47 +83,47 @@ Example Relative-Loss
 
 === Top-weighting underlying 3 features @ diverging examples:
 Example #30967: 0.528995 INDL/20131105
-        Feature Weight          Full-audit-data
-        f^t40   -5.032010       f^t40:99972:0.0257327:-5.03201@1.03845
-        f^t20   -1.160900       f^t20:118619:0.0135414:-1.1609@2.40879
-        Constant        0.495626        Constant:116060:1:0.495626@7741.5
+        Feature     Weight          Full-audit-data
+        f^t40       -5.032010       f^t40:99972:0.0257327:-5.03201@1.03845
+        f^t20       -1.160900       f^t20:118619:0.0135414:-1.1609@2.40879
+        Constant    0.495626        Constant:116060:1:0.495626@7741.5
 Example #57757: 0.428085 INDL/20140324
-        Feature Weight          Full-audit-data
-        f^t40   -8.437000       f^t40:99972:0.0269477:-8.437@1.54794
-        f^t10   -0.515675       f^t10:218947:-0.000253052:-0.515675@7.2235
-        Constant        0.511259        Constant:116060:1:0.511259@14439
+        Feature     Weight          Full-audit-data
+        f^t40       -8.437000       f^t40:99972:0.0269477:-8.437@1.54794
+        f^t10       -0.515675       f^t10:218947:-0.000253052:-0.515675@7.2235
+        Constant    0.511259        Constant:116060:1:0.511259@14439
 Example #58042: 0.404529 INDL/20140325
-        Feature Weight          Full-audit-data
-        f^t40   -8.052660       f^t40:99972:0.0290388:-8.05266@1.55699
-        Constant        0.513600        Constant:116060:1:0.5136@14510.2
-        f^t10   -0.468303       f^t10:218947:0.0234809:-0.468303@7.23304
+        Feature     Weight          Full-audit-data
+        f^t40       -8.052660       f^t40:99972:0.0290388:-8.05266@1.55699
+        Constant    0.513600        Constant:116060:1:0.5136@14510.2
+        f^t10       -0.468303       f^t10:218947:0.0234809:-0.468303@7.23304
 Example #58327: 0.392283 INDL/20140326
-        Feature Weight          Full-audit-data
-        f^t40   -7.827710       f^t40:99972:0.0307578:-7.82771@1.56562
-        Constant        0.512523        Constant:116060:1:0.512523@14581.5
-        f^t10   -0.424944       f^t10:218947:0.0433757:-0.424944@7.24839
+        Feature     Weight          Full-audit-data
+        f^t40       -7.827710       f^t40:99972:0.0307578:-7.82771@1.56562
+        Constant    0.512523        Constant:116060:1:0.512523@14581.5
+        f^t10       -0.424944       f^t10:218947:0.0433757:-0.424944@7.24839
 
 === Top adverse features (in descending mean weight)
 Name                    Mean-Weight  Examples
-f^t40                   7.337345    30967 58327 58042 57757
-f^t20                   1.160900    30967
-Constant                0.508252    58042 58327 57757 30967
-f^t10                   0.469641    58327 58042 57757
+f^t40                   7.337345     30967 58327 58042 57757
+f^t20                   1.160900     30967
+Constant                0.508252     58042 58327 57757 30967
+f^t10                   0.469641     58327 58042 57757
 ```
 
 ### ETF data-set: interpreting the results
 
-Generally, the biggest jumps in error happen close to the beginning of training, vw-top-error compensates for this by looking at the _relative_ jump in error (`since_last_loss / average_loss`). This particular data-set has over 70,000 examples.  The biggest jumps happen to be after the 50,000 examples mark when he overall mean loss is small.  Note that too many jumps near the end of learning may be an indication of either some over-fit, or a real change in data (non-stationary conditions).
+Generally, the biggest jumps in error happen close to the beginning of training. `vw-top-errors` compensates for this by looking at the _relative_ jump in error (`since_last_loss / average_loss`). This particular data-set has over 70,000 examples.  The biggest jumps happen to be after the 50,000 examples mark, when the overall mean loss is small.  Note that too many jumps near the end of learning may be an indication of either some over-fit, or a real change in data (non-stationary conditions).
 
-All 4 examples captured by `vw-top-errors` make the loss jump in unusual ways, in this case the relative error is about 20x.  Looking into these examples helps makes sense of the jump.  All 4 anomalous examples have *INDL* as the ETF symbol.  *INDL* is a Direxion family, India ETF which is unusually volatile due to its 3x leverage.  3 of the 4 dates in which large anomalies occur, are consecutive (March 24-26, 2014). Could we have some bad data for *INDL* for these few dates in March 2014?  Checking the data refutes this hypothesis, the data looks correct and consistent across sources.  Looking at the INDL chart around March 24-26 reveals something entirely different. It seems like there was some "news" (or more likely: early poll results) related to the India stock market which made the *INDL* ETF break out of its range (and downward monthly channel) in an unusual/extreme way.  We now know (but may have not realized then) that India's political landscape was about to change in a dramatic way with the landslide election of *Narendra Modi* in mid May. This breakout detected by `vw-top-errors` turned out to be a genuine precursor to a much larger move up, about a month and a half later once the new India reality became broad and common knowledge.
+All 4 examples captured by `vw-top-errors` make the loss jump in unusual ways. In this case the relative error is about 20x.  Looking into these examples helps makes sense of the jump.  All 4 anomalous examples have *INDL* as the ETF symbol.  *INDL* is a Direxion family, India ETF which is unusually volatile due to its 3x leverage.  3 of the 4 dates in which large anomalies occur, are consecutive (March 24-26, 2014). Could we have some bad data for *INDL* for these few dates in March 2014?  Checking the data refutes this hypothesis, the data looks correct, and consistent across sources.  Looking at the INDL chart around March 24-26 reveals something entirely different. It seems like there was some "news" (or more likely: early poll results) related to the India stock market which made the *INDL* ETF break out of its range (and downward monthly channel) in an unusual/extreme way.  We now know (but may have not realized then), that India's political landscape was about to change in a dramatic way with the landslide election of *Narendra Modi* in mid May. This breakout detected by `vw-top-errors` turned out to be a genuine precursor to a much larger move up, about a month and a half later once the new India political reality became a much broader and common knowledge.
 
-Further drilling into the feature-level, we can see that one feature `f^t40` stands head and shoulders above the rest in importance. `f^t40` is the #1 suspect for the increase in error.  Knowing our data-set we figure than the 40-day trend has been broken.  The India stock market seems to have switched from a long or intermediate downtrend to an uptrend.
+Further drilling into the feature-level, we can see that one feature `f^t40` stands head and shoulders above the rest in importance. `f^t40` is the #1 suspect for the loss increases.  Knowing our data-set we figure than the 40-day trend has been broken.  The India stock market seems to have switched from a long or intermediate downtrend, to an uptrend.
  
 So in this particular case, unlike in the spam example above, we have a genuine and notable case of non-stationary data which we don't want to discount.
 
-This is exactly what `vw-top-errors` was designed for.  It tells us what "doesn't look normal", and by extension what should we look into.  If the data is bad, we can fix it.  If the changes are genuine and meaningful, we can try further to understand why, which can lead to new insights.
+This is exactly what `vw-top-errors` was designed for.  It tells us what "doesn't look normal", and by extension what should we look into.  If the data is bad, we can fix it.  If the changes are genuine and meaningful, we can try further to understand why, which can lead us to new insights.
 
-After inspection and investigation, we may decide to stop including 3x-leveraged ETFs in the data-set, because of their unusual adverse effect on modeling, or we may decide to leave them in, and start paying special attention to their genuine break-outs or break-downs.  Such early break-outs or break-downs seem to precede much larger moves in sectors or country ETFs.
+After inspection and investigation, we may decide to stop including 3x-leveraged ETFs in the data-set, because of their unusual adverse effect on modeling, or we may decide to leave them in, and start paying special attention to their genuine break-outs or break-downs.  Such early break-outs or break-downs after prolonged trends, seem to precede much larger moves in sectors or country ETFs.
 
 Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into the causes of unusual "bumps" in the online learning process.
 
