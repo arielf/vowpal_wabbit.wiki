@@ -129,7 +129,7 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 
 ### Key take-aways
 
-* Debugging data (and models) is considered a "black-art" (See Pedro Domingos' [A few useful Things to know about Machine Learning](http://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf)
+* Debugging data (and models) is considered a "black-art" (See Pedro Domingos' [A few useful Things to know about Machine Learning](http://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf))
 * Many types of models, especially those with a very large number of input features tend to be opaque and have little or no human-level explanatory basis
 * There's a dearth of literature on the practice of how to "debug data", and by extension how to create better models
 * Outside of the very generic "data visualization" approach, there are no ML "debuggers" I'm aware of, or standard tools to look at model quality beyond end-performance results
