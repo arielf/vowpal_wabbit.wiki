@@ -66,7 +66,7 @@ Usage: vw-top-errors [options] [args] vw <vw-training-arguments>...
                         (Default: 10)
 ```
 
-### ETF data-set: non-stationary data - full run example, with output
+### ETF data-set: anomaly detection, full example
 
 Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes some future N-day return.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`
 
