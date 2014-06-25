@@ -25,14 +25,14 @@ Here's an extreme example of online-learning gone wrong through over-fitting. Th
 
 ![convergence vs divergence with high --power_t](http://i.imgur.com/XqsABQ2.png?1)
 
-Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire allowing the user to realize the problem and fix the issue.   The user removed the too high `--power_t` and switched back to default (this is a general lesson: don't change `vw` defaults unless you're really sure about what you're doing).  The result was the red-line showing good loss convergence with no surprises.  In addition, the user noticed that the feature which threw the learning off-course was a `<font face="Verdana" ...>` HTML tag presence in the email.  The user considered this fact and has decided to remove this too generic and common HTML tag (A noisy feature which may appear both in spams and hams) from modeling.  Both of these actions helped induce smoother convergence, less unexpected surprises, and better generalization error after model deployment.
+Looking at such a sequence with `vw-top-errors` has pointed to the exact feature and example number where learning started going haywire allowing the user to realize the problem and fix the issue.   The user removed the too high `--power_t` and switched back to default (this is a general lesson: don't change `vw` defaults unless you're really sure about what you're doing).  The result was the red-line showing good loss convergence with no surprises.  In addition, the user noticed that the feature which threw the learning off-course was a `<font face="Verdana" ...>` HTML tag presence in the email.  The user considered this fact and has decided to remove this too generic and common HTML tag (a noisy feature which may appear both in spams and hams) from modeling.  Both of these actions helped induce smoother convergence, less unexpected surprises, and better generalization error after model deployment.
 
 ### Usage:
 
 To use `vw-top-errors` simply prepend `vw-top-errors` to your `vw` training command.  For example:
 
 ```
-    vw-top-errors  vw [vw-options...] training-set-file
+    vw-top-errors ...  vw ... training-set-file
 ```
 
 `vw-top-errors` runs two training passes:
@@ -58,7 +58,7 @@ Usage: vw-top-errors [options] [args] vw <vw-training-arguments>...
                 in 'top adverse features' summary
         -v      verbose
 
-    vw-top-errors args (must precede the 'vw' and its args):
+    vw-top-errors args (optional, must precede the 'vw' and its args):
         <TopN>          Integer: how many (top error) examples to print
                         (Default: 5)
         <TopWeights>    Integer: how many top weights to print for each
@@ -68,7 +68,7 @@ Usage: vw-top-errors [options] [args] vw <vw-training-arguments>...
 
 ### ETF data-set: non-stationary data - full run example, with output
 
-Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`
+Here's an example of running `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes some future N-day return.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`
 
 The `4` and `3` arguments are optional.  `4` is the number of examples (top N deviant examples) we want to look into, and `3` is the number of top-weighted features in these top examples which we would like to inspect.  They are used here for the sake of output brevity.
 
