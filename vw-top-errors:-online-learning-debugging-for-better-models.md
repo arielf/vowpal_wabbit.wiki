@@ -4,10 +4,9 @@
 
 *The essence of Machine Learning is how to generalize well*
 
-Generalizing better and with more confidence is essentially what distinguishes the best practitioners of the art from the average ones.
+Generalizing better and with more confidence is essentially what distinguishes the best practitioners of the art from the average ones.  Unfortunately, the quest for better models is mostly a black-art.  In particular there are no widely used "out-of-the-box" and easy to use tools to help ML practitioners design better models.  This work is a humble attempt to correct the situation.
 
-`vw-top-errors` is a utility included with **vowpal wabbit** (`utl/vw-top-errors` in the source tree).
-Its purpose is to help you **design better models**, models which generalize well.
+`vw-top-errors` is a standard and easy to use utility included with the open-source project **vowpal wabbit** (`utl/vw-top-errors` in the source tree).  Its purpose is to help you **design better models**, models which generalize well.
 
 `vw-top-errors` "debugs" the online learning process by pointing out **unusual deviations from model convergence**.  In the author's experience, generalization errors (bad performance on unseen data) don't normally spring out of the blue. Often there are hints of problems and imperfections, albeit small, in earlier training.  These little imperfections might later manifest in larger numbers and magnitude after models are deployed, so catching them early, can help steer the learning process and its resulting models in the right direction: generalizing better.
 
