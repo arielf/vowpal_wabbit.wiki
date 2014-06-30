@@ -6,7 +6,7 @@
 
 Generalizing better and with more confidence is essentially what distinguishes the best practitioners of the art from the average ones.  Unfortunately, the quest for better models is mostly a black-art.  In particular there are no widely used "out-of-the-box" and easy to use tools to help ML practitioners design better models.  This work is one of the relatively rare attempts to improve the situation.
 
-The open-source project **vowpal wabbit** (aka `vw`) now includes an easy to use utility called `vw-top-errors` (`utl/vw-top-errors` in the source tree).  Its purpose is to help you **design better models**, models which generalize well.
+The open-source project [**vowpal-wabbit**](https://github.com/JohnLangford/vowpal_wabbit) (aka `vw`) now includes an easy to use utility called `vw-top-errors` (`utl/vw-top-errors` in the source tree).  Its purpose is to help you **design better models**, models which generalize well.
 
 The standard practice in machine learning is to focus on end results (average loss, accuracy, precision, recall, various AUCs, F-measure) and discount or even completely overlook the details of how a learner progresses towards the end result. We claim that these details matter, and how the learner converges on the final result is no less important than the end-result itself.
 
