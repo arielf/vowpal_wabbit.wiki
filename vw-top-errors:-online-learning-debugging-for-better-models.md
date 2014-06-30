@@ -4,7 +4,7 @@
 
 *The essence of Machine Learning is how to generalize well*
 
-Generalizing better and with more confidence is essentially what distinguishes the best practitioners of the art from the average ones.  Unfortunately, the quest for better models is mostly a black-art.  In particular there are no widely used "out-of-the-box" and easy to use tools to help ML practitioners design better models.  This work is one humble attempt to improve the situation.
+Generalizing better and with more confidence is essentially what distinguishes the best practitioners of the art from the average ones.  Unfortunately, the quest for better models is mostly a black-art.  In particular there are no widely used "out-of-the-box" and easy to use tools to help ML practitioners design better models.  This work is one of the relatively rare attempts to improve the situation.
 
 `vw-top-errors` is a standard and easy to use utility included with the open-source project **vowpal wabbit** (`utl/vw-top-errors` in the source tree).  Its purpose is to help you **design better models**, models which generalize well.
 
