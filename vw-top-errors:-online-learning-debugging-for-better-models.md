@@ -35,8 +35,9 @@ Looking at the `--power_t 0.9` learning process with `vw-top-errors` has pointed
 To use `vw-top-errors` simply prepend `vw-top-errors` to your regular `vw` training command.  For example:
 
 ```
-    vw-top-errors _[options-and-parameters]_  vw _[options-and-parameters]_ training-set-file
+    vw-top-errors  ...  vw  ... training-set-file
 ```
+In the above `...` represent optional options and parameters passed to `vw-top-errors` and the learner `vw` respectively.
 
 `vw-top-errors` runs two training passes:
 
