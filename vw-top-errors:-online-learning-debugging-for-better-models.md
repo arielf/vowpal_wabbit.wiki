@@ -37,7 +37,7 @@ To use `vw-top-errors` simply prepend `vw-top-errors` to your regular `vw` train
 ```
     vw-top-errors  ...  vw  ... training-set-file
 ```
-In the above `...` represent optional options and parameters passed to `vw-top-errors` and the learner `vw` respectively.
+where `...` represent optional options and parameters passed to `vw-top-errors` and the learner `vw` respectively.
 
 `vw-top-errors` runs two training passes:
 
