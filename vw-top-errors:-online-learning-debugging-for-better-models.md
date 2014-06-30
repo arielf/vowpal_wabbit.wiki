@@ -8,6 +8,8 @@ Generalizing better and with more confidence is essentially what distinguishes t
 
 `vw-top-errors` is a standard and easy to use utility included with the open-source project **vowpal wabbit** (`utl/vw-top-errors` in the source tree).  Its purpose is to help you **design better models**, models which generalize well.
 
+The standard practice in machine learning is to focus on end results (average loss, accuracy, precision, recall, various AUCs, F-measure) and discount or even completely overlook the details of how a learner progresses towards the end result. We claim that these details matter, and how the learner converges on the final result is no less important than the end-result itself.
+
 `vw-top-errors` "debugs" the online learning process by pointing out **unusual deviations from model convergence**.  In the author's experience, generalization errors (bad performance on unseen data) don't normally spring out of the blue. Often there are hints of problems and imperfections, albeit small, in earlier training.  These little imperfections might later manifest in larger numbers and magnitude after models are deployed, so catching them early, can help steer the learning process and its resulting models in the right direction: generalizing better.
 
 ### Causes of bad models
