@@ -10,6 +10,8 @@ The open-source project [**vowpal-wabbit**](https://github.com/JohnLangford/vowp
 
 The standard practice in machine learning is to focus on **end results** (average loss, accuracy, precision, recall, various AUCs, F-measure etc.) and discount, or even completely overlook, the details of how a learner progresses towards the end result. I claim that these details matter, and **how the learner converges on the final result is no less important than the end-result itself**.
 
+Moreover, I claim that insights gained from the learning process, can directly point to **practical and simple ways to improve models**.
+
 `vw-top-errors` "debugs" the online learning process by pointing out **unusual deviations from model convergence**.  In my experience, generalization errors (bad performance on unseen data) don't normally spring out of the blue. Often there are hints of problems and imperfections, albeit small, in earlier training.  These little imperfections often manifest in larger numbers and magnitude after models are deployed, so catching them early, can help steer the learning process and its resulting models in the right direction: generalizing better.
 
 ### Causes of bad models
