@@ -8,11 +8,11 @@ Generalizing better and with more confidence is what distinguishes the best prac
 
 The open-source project [**vowpal-wabbit**](https://github.com/JohnLangford/vowpal_wabbit) (aka `vw`) now includes an easy to use utility called `vw-top-errors` (`utl/vw-top-errors` in the source tree).  Its purpose is to help you **design better models**, models which generalize well.
 
-The standard practice in machine learning is to focus on *_end results_* (average loss, accuracy, precision, recall, various AUCs, F-measure etc.) and discount, or even completely overlook, the details of how a learner progresses towards the end result. I claim that these details matter, and *_how the learner converges on the final result is no less important than the end-result itself_*.
+The standard practice in machine learning is to focus on **_end results_** (average loss, accuracy, precision, recall, various AUCs, F-measure etc.) and discount, or even completely overlook, the details of how a learner progresses towards the end result. I claim that these details matter, and **_how the learner converges on the final result is no less important than the end-result itself_**.
 
-Moreover, I claim that insights gained from the learning process, can directly point to *_practical and simple ways to improve models_*.
+Moreover, I claim that insights gained from the learning process, can directly point to **_practical and simple ways to improve models_**.
 
-`vw-top-errors` "debugs" the online learning process by pointing out *_unusual deviations from model convergence_*.  In my experience, generalization errors (bad performance on unseen data) don't normally spring out of the blue. Often there are hints of problems and imperfections, albeit small, in earlier training.  These little imperfections often manifest in larger numbers and magnitude after models are deployed, so catching them early, can help steer the learning process and its resulting models in the right direction: generalizing better.
+`vw-top-errors` "debugs" the online learning process by pointing out **_unusual deviations from model convergence_**.  In my experience, generalization errors (bad performance on unseen data) don't normally spring out of the blue. Often there are hints of problems and imperfections, albeit small, in earlier training.  These little imperfections often manifest in larger numbers and magnitude after models are deployed, so catching them early, can help steer the learning process and its resulting models in the right direction: generalizing better.
 
 ### Causes of bad models
 
