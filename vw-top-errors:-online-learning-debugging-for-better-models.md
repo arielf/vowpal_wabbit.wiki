@@ -10,7 +10,7 @@ The open-source project [**vowpal-wabbit**](https://github.com/JohnLangford/vowp
 
 The standard practice in machine learning is to focus on **_end results_** (average loss, accuracy, precision, recall, various AUCs, F-measure etc.) and discount, or even completely overlook, the details of how a learner progresses towards the end result. I claim that these details matter, and **_how the learner converges on the final result is no less important than the end-result itself_**.
 
-Moreover, I claim that insights gained from the learning process, can directly point to **_practical and simple ways to improve models_**.
+Moreover, I'll try to show that insights gained from the learning process, can directly point to **_practical and simple ways to improve models_**.
 
 `vw-top-errors` "debugs" the online learning process by pointing out **_unusual deviations from model convergence_**.  In my experience, generalization errors (bad performance on unseen data) don't normally spring out of the blue. Often there are hints of problems and imperfections, albeit small, in earlier training.  These little imperfections often manifest in larger numbers and magnitude after models are deployed, so catching them early, can help steer the learning process and its resulting models in the right direction: generalizing better.
 
@@ -33,6 +33,8 @@ Over-fitting is a very common problem in machine learning practice. The followin
 ![convergence vs divergence with high --power_t](http://i.imgur.com/XqsABQ2.png?1)
 
 Looking at the `--power_t 0.9` learning process with `vw-top-errors` immediately points to the exact example number and feature where learning starts going haywire allowing the user to realize the problem and fix the issue.   The user may remove the too high `--power_t` and switch back to default (this is a general lesson: don't change `vw` defaults unless you're really sure about what you're doing).  The result is the red-line showing a smooth loss convergence with no surprises.  In addition, the user notices that the (auto-generated) feature which threw the learning off-course is a `<font face="Verdana" ...>` HTML tag in the top diverging example.  The user considers this fact and decides to remove this too generic and common HTML tag (a noisy feature which may appear both in spams and hams) from modeling.  Both of these actions help induce smoother convergence, less unexpected surprises, and better generalization error.  The deployed model after the small necessary adjustments, avoids potential future issues of a similar nature.
+
+Here's the critical insight: I suspect that the "mistake" made above is a general and practical way to improve models. By deliberately stretching `--power_t` till the point of no-return is reached, we can force the models to break at will.  The technique can be applied on any real-life data-set in order to discover its most important vulnerabilities.  **improving models by deliberately breaking them** should be a standard tool in any ML practitioner toolbox.
 
 ### Usage:
 
