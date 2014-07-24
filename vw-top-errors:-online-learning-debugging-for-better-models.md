@@ -36,46 +36,6 @@ Looking at the `--power_t 0.9` learning process with `vw-top-errors` immediately
 
 Here's the critical insight: the technique shown above is a general and practical way to improve models. By deliberately stretching `--power_t` till the point of no-return is reached, we can **force the models to break at will**.  The technique can be applied on any real-life data-set in order to discover its most important vulnerabilities with good probability.  **improving models by deliberately breaking them** should be a standard tool in any ML practitioner toolbox.
 
-### Usage:
-
-To use `vw-top-errors` simply prepend `vw-top-errors` to your regular `vw` training command.  For example:
-
-```
-    vw-top-errors  ...  vw  ... training-set-file
-```
-where `...` represent optional options and parameters passed to `vw-top-errors` and the learner `vw` respectively.
-
-`vw-top-errors` runs two training passes:
-
-The 1st pass looks at the largest *N* deviations in loss convergence.  Those top *N* examples which make the loss jump in unexpected ways, are recorded.
-
-In the 2nd pass, `vw-top-errors` audits the learning process with `-a` (audit) to single out the notable features in the deviant examples it captured in the 1st pass.
-
-Calling `vw-top-errors` without any arguments, prints a detailed usage message.
-
-```
-$ vw-top-errors
-Expecting a 'vw' argument followed by training-args
-Usage: vw-top-errors [options] [args] vw <vw-training-arguments>...
-
-    Will run 2 passes:
-    1) Learning with --progress 1: catch the biggest errors
-    2) Learning with --audit: intercept the biggest errors
-       and print their highest weights.
-
-    vw-top-errors options (must precede the 'vw' and its args):
-        -s      Use sum-of-weights instead of mean-of-weights
-                in 'top adverse features' summary
-        -v      verbose
-
-    vw-top-errors args (optional, must precede the 'vw' and its args):
-        <TopN>          Integer: how many (top error) examples to print
-                        (Default: 5)
-        <TopWeights>    Integer: how many top weights to print for each
-                        (top error) example
-                        (Default: 10)
-```
-
 ### ETF data-set: anomaly detection, full example
 
 Here's an more realistic example of how useful debugging the learning process can be.  A usefulness that far trancends the specific common case of over-fitting.
@@ -157,3 +117,44 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 * Restricting learning decay-rates is an easy and widely applicable technique for breaking models at will and thereby discovering their biggest weaknesses.
 * `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them.  These features may be good and genuine (lone dissenters that should, nevertheless, be considered), a real shift in regime (non-stationary data), or bona-fide bugs in feature selection, encoding, or the data itself.
 * In the end, it is generalization that counts. `vw-top-errors` can show us the way towards better generalization.
+
+
+### Appendix: `vw` Usage:
+
+To use `vw-top-errors` simply prepend `vw-top-errors` to your regular `vw` training command.  For example:
+
+```
+    vw-top-errors  ...  vw  ... training-set-file
+```
+where `...` represent optional options and parameters passed to `vw-top-errors` and the learner `vw` respectively.
+
+`vw-top-errors` runs two training passes:
+
+The 1st pass looks at the largest *N* deviations in loss convergence.  Those top *N* examples which make the loss jump in unexpected ways, are recorded.
+
+In the 2nd pass, `vw-top-errors` audits the learning process with `-a` (audit) to single out the notable features in the deviant examples it captured in the 1st pass.
+
+Calling `vw-top-errors` without any arguments, prints a detailed usage message.
+
+```
+$ vw-top-errors
+Expecting a 'vw' argument followed by training-args
+Usage: vw-top-errors [options] [args] vw <vw-training-arguments>...
+
+    Will run 2 passes:
+    1) Learning with --progress 1: catch the biggest errors
+    2) Learning with --audit: intercept the biggest errors
+       and print their highest weights.
+
+    vw-top-errors options (must precede the 'vw' and its args):
+        -s      Use sum-of-weights instead of mean-of-weights
+                in 'top adverse features' summary
+        -v      verbose
+
+    vw-top-errors args (optional, must precede the 'vw' and its args):
+        <TopN>          Integer: how many (top error) examples to print
+                        (Default: 5)
+        <TopWeights>    Integer: how many top weights to print for each
+                        (top error) example
+                        (Default: 10)
+```
