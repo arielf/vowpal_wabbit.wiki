@@ -154,5 +154,6 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 * Generalization errors rarely appear out of the blue. Often they are preceded by somewhat or partly similar "dissenting examples" in the training set.
 * These dissenting examples appear as bumps (slight disagreements with the current model) on the training loss convergence chart.
 * Notable dissenting examples may indicate earlier over-fitting, or something specific, and very interesting in the data.  Something that may be worth investigating and pursuing, rather than dismissing as  "noise".
+* Restricting learning decay-rates is an easy and widely applicable technique for breaking models at will and thereby discovering their biggest weaknesses.
 * `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them.  These features may be good and genuine (lone dissenters that should, nevertheless, be considered), a real shift in regime (non-stationary data), or bona-fide bugs in feature selection, encoding, or the data itself.
 * In the end, it is generalization that counts. `vw-top-errors` can show us the way towards better generalization.
