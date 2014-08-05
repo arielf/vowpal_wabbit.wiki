@@ -38,7 +38,7 @@ Looking at the `--power_t 0.9` learning process with `vw-top-errors` immediately
 
 In this particular case, when using `--power_t 0.9` we noticed that the (auto-generated) feature which threw the learning off-course is a `<font face="Verdana" ...>` HTML tag in the top diverging example.  We remove this too generic and common HTML tag (a noisy feature which may appear both in spams and hams) from modeling.  This simple action led to smoother convergence, less unexpected surprises, and better generalization error.  The deployed model after the small necessary adjustment, avoids potential future issues of a similar nature.
 
-Here's the critical insight: the technique shown above is a _**general and practical way to improve models**_. By deliberately stretching `--power_t` till the point of no-return is reached, we can **force the models to break at will** at their most vulnerable seams.  The technique can be applied on any real-life data-set in order to discover its most important vulnerabilities with good probability.  **improving models by deliberately breaking them** should be a standard tool in any ML practitioner toolbox.
+Here's the critical insight: the technique shown above is a _**general and practical way to improve models**_. By deliberately stretching `--power_t` till the point of no-return is reached, we can **force our models to break at will** at their most vulnerable seams.  The technique can be applied on any real-life data-set in order to discover its most important vulnerabilities with good probability.  **improving models by deliberately breaking them** should be a standard tool in any ML practitioner toolbox.
 
 ### ETF data-set: anomaly detection, full example
 
