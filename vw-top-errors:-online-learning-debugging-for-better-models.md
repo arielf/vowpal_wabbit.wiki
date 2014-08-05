@@ -59,32 +59,32 @@ Example Relative-Loss
 
 === Top-weighting underlying 3 features @ diverging examples:
 Example #30967: 0.528995 INDL/20131105
-        Feature     Weight          Full-audit-data
-        f^t40       -5.032010       f^t40:99972:0.0257327:-5.03201@1.03845
-        f^t20       -1.160900       f^t20:118619:0.0135414:-1.1609@2.40879
-        Constant    0.495626        Constant:116060:1:0.495626@7741.5
+        Feature     Weight      Full-audit-data
+        f^t40       -5.032010   f^t40:99972:0.0257327:-5.03201@1.03845
+        f^t20       -1.160900   f^t20:118619:0.0135414:-1.1609@2.40879
+        Constant    0.495626    Constant:116060:1:0.495626@7741.5
 Example #57757: 0.428085 INDL/20140324
-        Feature     Weight          Full-audit-data
-        f^t40       -8.437000       f^t40:99972:0.0269477:-8.437@1.54794
-        f^t10       -0.515675       f^t10:218947:-0.000253052:-0.515675@7.2235
-        Constant    0.511259        Constant:116060:1:0.511259@14439
+        Feature     Weight      Full-audit-data
+        f^t40       -8.437000   f^t40:99972:0.0269477:-8.437@1.54794
+        f^t10       -0.515675   f^t10:218947:-0.000253052:-0.515675@7.2235
+        Constant    0.511259    Constant:116060:1:0.511259@14439
 Example #58042: 0.404529 INDL/20140325
-        Feature     Weight          Full-audit-data
-        f^t40       -8.052660       f^t40:99972:0.0290388:-8.05266@1.55699
-        Constant    0.513600        Constant:116060:1:0.5136@14510.2
-        f^t10       -0.468303       f^t10:218947:0.0234809:-0.468303@7.23304
+        Feature     Weight      Full-audit-data
+        f^t40       -8.052660   f^t40:99972:0.0290388:-8.05266@1.55699
+        Constant    0.513600    Constant:116060:1:0.5136@14510.2
+        f^t10       -0.468303   f^t10:218947:0.0234809:-0.468303@7.23304
 Example #58327: 0.392283 INDL/20140326
-        Feature     Weight          Full-audit-data
-        f^t40       -7.827710       f^t40:99972:0.0307578:-7.82771@1.56562
-        Constant    0.512523        Constant:116060:1:0.512523@14581.5
-        f^t10       -0.424944       f^t10:218947:0.0433757:-0.424944@7.24839
+        Feature     Weight      Full-audit-data
+        f^t40       -7.827710   f^t40:99972:0.0307578:-7.82771@1.56562
+        Constant    0.512523    Constant:116060:1:0.512523@14581.5
+        f^t10       -0.424944   f^t10:218947:0.0433757:-0.424944@7.24839
 
 === Top adverse features (in descending mean weight)
-Name                    Mean-Weight  Examples
-f^t40                   7.337345     30967 58327 58042 57757
-f^t20                   1.160900     30967
-Constant                0.508252     58042 58327 57757 30967
-f^t10                   0.469641     58327 58042 57757
+Name                Mean-Weight  Examples
+f^t40               7.337345     30967 58327 58042 57757
+f^t20               1.160900     30967
+Constant            0.508252     58042 58327 57757 30967
+f^t10               0.469641     58327 58042 57757
 ```
 
 ### ETF data-set: interpreting the results
