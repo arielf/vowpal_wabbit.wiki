@@ -36,17 +36,17 @@ In this example, we use a spam/ham binary classification data-set.  The blue and
 
 Looking at the `--power_t 0.9` learning process with `vw-top-errors` immediately points to the exact example number and feature where learning starts going haywire allowing the user to realize the problem and fix the issue.  The result is the red-line showing a smooth loss convergence with no surprises.
 
-#### anomaly detection meets feature selection
+#### Anomaly detection meets feature selection
 
-In this particular case, when using `--power_t 0.9` we notice that the (auto-generated) feature which threw the learning off-course is a `<font face="Verdana" ...>` HTML tag in the top diverging example.  We remove this too generic and common HTML tag (a noisy feature which may appear both in spams and hams) from modeling.  This simple action leads to smoother convergence, less unexpected surprises, and better generalization error.  The deployed model after the small necessary adjustment, avoids potential future issues of a similar nature.
+In this particular case, when using `--power_t 0.9` we notice that the (auto-generated) feature which threw the learning off-course is a `<font face="Verdana" ...>` HTML tag in the top diverging example.  We remove this too generic and common HTML tag (a noisy feature which may appear both in spams and hams) from modeling.  This simple action leads to smoother convergence, less unexpected surprises, and better generalization error.  The deployed model, after the small necessary adjustment, avoids potential future issues of a similar nature.
 
-Here's the critical insight: the technique shown above is a _**general and practical way to improve models**_. By deliberately stretching `--power_t` till the point of no-return is reached, we can **force our models to break at will** at their most vulnerable seams.  The technique can be applied on any real-life data-set in order to discover its most important vulnerabilities with good probability.  **improving models by deliberately breaking them** should be a standard tool in any ML practitioner toolbox.
+Here's the critical insight: the technique shown above is a _**general and practical way to improve models**_. By deliberately stretching `--power_t` till the point of no-return is reached, we can **force our models to break at will** at their most vulnerable seams.  The technique can be applied on any real-life data-set in order to uncover its most critical vulnerabilities with good probability.  **improving models by deliberately breaking them** should be a standard tool in any ML practitioner toolbox.
 
 ### ETF data-set: anomaly detection meets new insights
 
 Here's another example of how useful _debugging the learning process_ can be.  A usefulness that transcends the technique of induced over-fitting.
 
-We run `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes a future N-day return.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`
+We run `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes a _future N-day return_.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`
 
 The `4` and `3` arguments are optional.  `4` is the number of (top N deviant) examples we want to look into, and `3` is the number of top-weighted features in these top examples which we would like to inspect.  They are used here for the sake of output brevity.
 
@@ -93,15 +93,15 @@ f^t10               0.469641     58327 58042 57757
 
 Generally, the biggest jumps in error happen close to the beginning of training. `vw-top-errors` compensates for this by looking at the _relative_ jump in error (`since_last_loss / average_loss`). This particular data-set has over 70,000 examples.  The biggest jumps happen to be after the 50,000 examples mark, when the overall mean loss has already converged to a small value and the learning rate has decayed significantly.  Jumps near the end of learning are usually an indication of either some over-fit, or a real change in data (non-stationary conditions) which are two sides of the same coin.
 
-All 4 examples in this output (out of ~70,000) captured by `vw-top-errors` make the loss jump in unusual ways. In this case the relative error is about 20x.  Looking into these examples helps makes sense of the jump.  All 4 anomalous examples have *INDL* as the ETF symbol.  *INDL* is a Direxion family, India ETF which is unusually volatile due to its 3x leverage.  3 of the 4 dates in which large anomalies occur, are consecutive (March 24-26, 2014). Could it be that we have some bad data for *INDL* for these few dates in March 2014?  Checking the data refutes this hypothesis: the data looks correct, and consistent, across sources.  Looking at the INDL chart around March 24-26 reveals something entirely different. It seems like there was some news (or more likely: early poll results) related to the India stock market, which made the *INDL* ETF break out of its range (and downward monthly channel) in an unusual/extreme way.  We now know (but may have not realized then), that India's political landscape was about to change in a dramatic way with the landslide victory of *Narendra Modi* in India's general elections in mid May 2014.
+All 4 examples in this output (out of ~70,000) captured by `vw-top-errors` make the loss jump in unusual ways. In this case the relative error of each jump is about 20x of the average error.  Looking into these examples helps makes sense of the jump.  All 4 anomalous examples have *INDL* as the ETF symbol.  *INDL* is a Direxion family, India ETF which is unusually volatile due to its 3x leverage.  3 of the 4 dates in which large anomalies occur, are consecutive (March 24-26, 2014). Could it be that we have some bad data for *INDL* for these few dates in March 2014?  Checking the data refutes this hypothesis: the data looks correct - and consistent - across sources.  Looking at the INDL chart around March 24-26 reveals something entirely different. It seems like there was some news (or more likely: early poll results) related to the India stock market, which made the *INDL* ETF break out of its range (and downward monthly channel) in an unusual/extreme way.  We now know (but may have not realized then), that India's political landscape was about to change in a dramatic way with the landslide victory of *Narendra Modi* in India's general elections in mid May 2014.
 
-The INDL breakout detected by `vw-top-errors` turned out to be a genuine precursor to a much larger move up, about a month and a half later once the new India political reality became a much broader and common knowledge.
+The INDL breakout detected by `vw-top-errors` had turned out to be a genuine precursor to a much larger move up, about a month and a half later, once the new India political reality became a broader and common knowledge.
 
-Further drilling into the feature-level, we can see that one feature in the learned model `f^t40` stands head and shoulders above the rest in importance. `f^t40` is the #1 suspect for the loss increases.  Knowing our data-set we figure than the 40-day trend has been broken.  The India stock market seems to have switched from a long or intermediate downtrend, to an uptrend.
+Further drilling into the feature-level, we can see that one feature in the learned model `f^t40` stands head and shoulders above the rest in importance. `f^t40` is the #1 suspect for the loss increases.  Knowing our data-set we figure than the 40-day trend of INDL has been broken.  The India stock market seems to have switched from a long or intermediate downtrend, to an uptrend.
  
 So, in this particular case, unlike in the spam example above, we have a genuine, and notable, case of non-stationary data, which we don't want to discount.
 
-This is exactly what `vw-top-errors` was designed for.  It tells us what "doesn't look normal", and by extension what should we look into.  If the data, or our feature choices, are bad, we can fix them. If the changes are genuine and meaningful, we can try further to understand why, which can lead us to new insights.
+This is exactly what `vw-top-errors` was designed for.  It tells us what "doesn't look normal", and by extension what should we look into.  If the data, or our feature choices, are bad, we can fix them. If the changes are genuine and meaningful, we can try further to understand why, which can lead us to new and significant insights.
 
 After inspection and investigation, we may decide to stop including 3x-leveraged ETFs in the data-set, because of their unusual adverse effect on modeling, or we may decide to leave them in, and start paying special attention to their genuine break-outs or break-downs.  Such early break-outs or break-downs after prolonged trends, seem to precede much larger moves in sectors or country ETFs.
 
@@ -112,18 +112,19 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 * Debugging data (and models) is considered a "black-art" (See Pedro Domingos' [A few useful Things to know about Machine Learning](http://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf))
 * Many types of models, especially those with a very large number of input features tend to be opaque and have little or no human-level explanatory basis
 * There's a dearth of literature on the practice of how to "debug data", and by extension how to create better models
-* Outside of the very generic "data visualization" approach, there are no simple to use ML "debuggers" I'm aware of.
+* Outside of the very generic "data visualization" approach, there are no simple to use ML debugging tools I'm aware of.
 * There's a grave need for standard tools which can assess model quality beyond end-performance results.
 * Machine learning practitioners tend to focus on the end results (AUC, Accuracy, Precision, Recall, F2 measure, Test loss) rather than on small issues in the *process of learning*
 * Machine learning practitioners use a lot of trial-and-error -- to see how it affects the end result -- as opposed to a focused approach to debugging data by finding the core causes of model imperfection
-* Generalization error is generally viewed as a fait-accompli, and models are usually viewed as imperfect (which is true) but this leads to a defeatist as-is acceptance of models even though they can be easily further improved.
+* Generalization error is generally viewed as a _fait-accompli_, and models are usually viewed as imperfect (which is true) but this leads to a defeatist as-is acceptance of models even though they can be easily further improved.
 * Online learning presents a unique opportunity to probe deep into the learning process instance by instance to gain insight into the imperfections that are inherent in the model
-* Generalization errors rarely appear out of the blue. Often they are preceded by somewhat or partly similar "dissenting examples" in the training set.
+* Generalization errors rarely appear out of the blue. Often they are preceded by similar "dissenting examples" in the training set.
 * These dissenting examples appear as bumps (slight disagreements with the current model) on the training loss convergence chart.
-* Notable dissenting examples may indicate earlier over-fitting, or something specific, and very interesting in the data.  Something that may be worth investigating and pursuing, rather than dismissing as  "noise".
-* Restricting learning decay-rates (deliberate use of a too-high `--power_t` value) is an easy and widely applicable technique for breaking models at will and thereby uncovering the weakest and most questionable features of the model. Anomaly detection meets feature-selection.
+* Notable dissenting examples may indicate earlier over-fitting, or something specific, and very interesting in the data.  These points of dissent are worth investigating and pursuing, rather than dismissed as "noise".
+* Restricting learning decay-rates (deliberate use of a too-high `--power_t` value) is an easy and widely applicable technique for breaking models at will, thereby uncovering the weakest and most questionable features of the model. Anomaly detection can lead to effective feature-selection.
 * `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them.  These features may be good and genuine (lone dissenters that should, nevertheless, be considered), a real shift in regime (non-stationary data), or bona-fide bugs in feature selection, encoding, or the data itself.
-* In the end, it is generalization that counts. `vw-top-errors` can show us the way towards better generalization.
+
+In the end, it is generalization that counts. `vw-top-errors` can show us the way towards better generalization.
 
 
 ### Appendix: `vw` Usage:
