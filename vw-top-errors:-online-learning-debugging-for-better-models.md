@@ -22,11 +22,12 @@ Many root causes in learning may lead to bad models.  Among them:
 * Bad feature engineering (feature encoding); a flaw in the process extracting or generating the features from initial data
 * Pathological examples: outlier-valued features; other random erroneous values
 * Incorrectly labeled examples
-* Bad tuning: sub-optimal hyper-parameters used in the learning process leading to over or under fitting
+* Bad tuning: sub-optimal hyper-parameters used in the learning process leading to _over_ or _under_ fitting
 
 The central idea of `vw-top-errors` is to help you to **quickly pinpoint any of the above**.  IOW: `vw-top-errors`  shines a light on those examples (rows) and features (columns) that are most adverse to model convergence during online training and which may become even more problematic after model deployment.  In short, `vw-top-errors` is an "online training anomaly detector" (Credit: Ben Gimpert).
 
 ### How to improve models by breaking them (an induced over-fitting demonstration)
+
 
 Over-fitting is a very common problem in machine learning practice. The problem is that over-fitting is mostly recognized _after the fact_ e.g. when after model deployment results look much worse than expected.  Using `vw` in combination of `vw-top-errors`, we can trivially induce over-fitting without making any change to our data-sets.  This enables us to detect issues that would otherwise go unnoticed, and to change our models so they are more immune to over-fitting.
 
