@@ -40,13 +40,13 @@ Looking at the `--power_t 0.9` learning process with `vw-top-errors` immediately
 
 In this particular case, when using `--power_t 0.9` we notice that the (auto-generated) feature which threw the learning off-course is a `<font face="Verdana" ...>` HTML tag in the top diverging example.  We remove this too generic and common HTML tag (a noisy feature which may appear both in spams and hams) from modeling.  This simple action leads to smoother convergence, less unexpected surprises, and better generalization error.  The deployed model, after the small necessary adjustment, avoids potential future issues of a similar nature.
 
-Here's the critical insight: the technique shown above is a _**general and practical way to improve models**_. By deliberately stretching `--power_t` till the point of no-return is reached, we can **force our models to break at will** at their most vulnerable seams.  The technique can be applied on any real-life data-set in order to uncover its most critical vulnerabilities with good probability.  **improving models by deliberately breaking them** should be a standard tool in any ML practitioner toolbox.
+Here's the critical insight: the technique shown above is a _**general and practical way to improve models**_. By deliberately stretching `--power_t` till the point of no-return is reached, we can **force our models to break at will** at their most vulnerable seams.  The technique can be applied on any real-life data-set in order to uncover its most critical vulnerabilities with good probability.  **improving models by stress-testing them to the point of breaking them** should be a standard tool in any ML practitioner toolbox.
 
 ### ETF data-set: anomaly detection meets new insights
 
 Here's another example of how useful _debugging the learning process_ can be.  A usefulness that transcends the technique of induced over-fitting.
 
-We run `vw-top-errors` on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes a _future N-day return_.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`
+We run `vw-top-errors` (without appling any _stress-test_ option) on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes a _future N-day return_.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`
 
 The `4` and `3` arguments are optional.  `4` is the number of (top N deviant) examples we want to look into, and `3` is the number of top-weighted features in these top examples which we would like to inspect.  They are used here for the sake of output brevity.
 
