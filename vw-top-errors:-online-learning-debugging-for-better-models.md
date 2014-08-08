@@ -8,11 +8,11 @@ Generalizing better and with more confidence is what distinguishes the best prac
 
 The open-source project [**vowpal-wabbit**](https://github.com/JohnLangford/vowpal_wabbit) (aka `vw`) now includes an easy to use utility called `vw-top-errors` (`utl/vw-top-errors` in the source tree).  Its purpose is to help you **design better models**, models which generalize well.
 
-The standard practice in machine learning is to focus on **_end results_** (average loss, accuracy, precision, recall, various AUCs, F-measure etc.) and discount, or even completely overlook, the details of how a learner progresses towards the end result. I claim that these details matter, and **_how the learner converges on the final result is no less important than the end-result itself_**.
+The standard practice in machine learning is to focus on **_end results_** (average loss, accuracy, precision, recall, various AUCs, F-measure etc.) and discount, or even completely overlook, the details of how a learner progresses towards the end result. I claim that these details matter, and **_how the learner converges on the final result is no less important than the end-result_**.
 
-Moreover, I'll try to show below, that insights gained from the learning process, can directly point to **_practical and simple ways to improve models_**.
+Moreover, I'll try to show below, that insights gained from the learning process, can directly point to **_practical and simple ways to improve models_** and in some cases to reveal even more significant insights into what we're trying to learn. 
 
-`vw-top-errors` "debugs" the online learning process by pointing out **_unusual deviations from model convergence_**.  In my experience, generalization errors (bad performance on unseen data) don't normally spring out of the blue. Often there are hints of problems and imperfections, albeit small, in earlier training.  These little imperfections often manifest in larger numbers and magnitude after models are deployed, so catching them early can help steer the learning process and models in the right direction: generalizing better.
+`vw-top-errors` _debugs_ the online learning process by pointing out **_unusual deviations from model convergence_**.  In my experience, generalization errors (bad performance on unseen data) don't normally spring out of the blue. Often there are hints of problems and imperfections, albeit small, in earlier training.  These little imperfections often manifest in larger numbers and magnitude after models are deployed, so catching them early can help steer the learning process and models in the right direction: generalizing better.
 
 ### Causes of bad models
 
@@ -23,12 +23,13 @@ Many root causes in learning may lead to bad models.  Among them:
 * Pathological examples: outlier-valued features; other random erroneous values
 * Incorrectly labeled examples
 * Bad tuning: sub-optimal hyper-parameters used in the learning process leading to _over_ or _under_ fitting
+* Non stationary data (data where the model changes over time)
 
 The central idea of `vw-top-errors` is to help you to **quickly pinpoint any of the above**.  IOW: `vw-top-errors`  shines a light on those examples (rows) and features (columns) that are most adverse to model convergence during online training and which may become even more problematic after model deployment.  In short, `vw-top-errors` is an "online training anomaly detector" (Credit: Ben Gimpert).
 
 ### How to improve models by breaking them<br> _(an induced over-fitting demonstration)_
 
-Over-fitting is a very common problem in machine learning practice. The problem is that over-fitting is mostly recognized _after the fact_ e.g. when after model deployment results turn-out to be much worse than expected.  Using `vw` in combination of `vw-top-errors`, we can trivially induce over-fitting proactively, without making any change to our data-sets.  This enables us to detect issues that would otherwise go unnoticed. This method can help us change our models so they are more immune to over-fitting.
+Over-fitting is a very common problem in machine learning practice. The problem is that over-fitting is mostly recognized _after the fact_ e.g. when after model deployment results turn-out to be much worse than expected.  Using `vw` in combination of `vw-top-errors`, we can **_proactively_** induce over-fitting, without making any change to our data-sets.  This enables us to detect issues that would otherwise go unnoticed. This method is similar to _**stress-testing**_ of software and can help us change our models so they are more immune to over-fitting.
 
 In this example, we use a spam/ham binary classification data-set.  The blue and red lines both show progressive mean-loss over the learning sequence.  `power_t` is a `vw` learning parameter which controls _how fast the learner is **allowed to forget the past**_.  The difference between the blue and red lines is in the value of the `power_t` parameter passed to the vowpal-wabbit learner. To **_stimulate over-fitting_**, we simply ratchet `--power_t` up from the default `0.5`, to `0.9`. As a result, learning is heavily biased towards *over-weighting old examples* and not adapting to the realities of new data. In other words, by the extreme choice of the `--power_t` parameter, while leaving the data-set as is, the learner is forced to *not generalize well*.  At some point during learning, a feature that was found mostly in spam-messages -- and thus was considered spammy -- started appearing mostly in hams. This contradicted what the model has learned so far. Unfortunately, because the model was "set in stone", refusing to unlearn what it already learned, it caused the learning process to proceed in reverse direction and diverge to very high loss-values.  This example demonstrates what often goes wrong when practicing ML.
 
@@ -46,7 +47,7 @@ Here's the critical insight: the technique shown above is a _**general and pract
 
 Here's another example of how useful _debugging the learning process_ can be.  A usefulness that transcends the technique of induced over-fitting.
 
-We run `vw-top-errors` (without appling any _stress-test_ option) on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes a _future N-day return_.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`
+We run `vw-top-errors` (without appling any _stress-test_ related option) on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes a _future N-day return_.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`. Also note that stock market data is highly random, chaotic, and non-stationary.
 
 The `4` and `3` arguments are optional.  `4` is the number of (top N deviant) examples we want to look into, and `3` is the number of top-weighted features in these top examples which we would like to inspect.  They are used here for the sake of output brevity.
 
@@ -105,7 +106,7 @@ This is exactly what `vw-top-errors` was designed for.  It tells us what "doesn'
 
 After inspection and investigation, we may decide to stop including 3x-leveraged ETFs in the data-set, because of their unusual adverse effect on modeling, or we may decide to leave them in, and start paying special attention to their genuine break-outs or break-downs.  Such early break-outs or break-downs after prolonged trends, seem to precede much larger moves in sectors or country ETFs.
 
-Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into the causes of unusual "bumps" in the online learning process.  These "bumps" are early manifestations of models failing to generalize.
+Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into the causes of unusual "bumps" in the online learning process.  These "bumps" are early and notable manifestations of models failing to generalize.
 
 ### Summary & Key take-aways
 
@@ -124,7 +125,7 @@ Whatever we decide to do, `vw-top-errors` helped us gain a quick insight into th
 * Restricting learning decay-rates (deliberate use of a too-high `--power_t` value) is an easy and widely applicable technique for breaking models at will, thereby uncovering the weakest and most questionable features of the model. Anomaly detection can lead to effective feature-selection.
 * `vw-top-errors` can help debug data and improve models by pin-pointing bumps and imperfections in the training process, as well as pointing at the features which cause them.  These features may be good and genuine (lone dissenters that should, nevertheless, be considered), a real shift in regime (non-stationary data), or bona-fide bugs in feature selection, encoding, or the data itself.
 
-In the end, it is generalization that counts. `vw-top-errors` can show us the way towards better generalization.
+In the end, it is generalization that counts. `vw-top-errors` can show us the way towards better generalization and provide us with new insights.
 
 
 ### Appendix: `vw` Usage:
