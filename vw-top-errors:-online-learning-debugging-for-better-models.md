@@ -25,7 +25,7 @@ Many root causes in learning may lead to bad models.  Among them:
 * Bad tuning: sub-optimal hyper-parameters used in the learning process leading to _over_ or _under_ fitting
 * Non stationary data (data where the relation between the target and the input features changes over time)
 
-The main purpose of `vw-top-errors` is to help you **efficiently pinpoint any of the above**. `vw-top-errors` shines a light on the data-set examples (rows) and features (columns) that are most adverse to model convergence during online training and which may become even more so after model deployment.  In short, `vw-top-errors` is an "online learning anomaly detector" (Credit: Ben Gimpert).
+The main purpose of `vw-top-errors` is to help you **efficiently pinpoint any of the above**. `vw-top-errors` shines a light on the data-set examples (rows) and features (columns) that are most adverse to model convergence during online training and which may become even more so after model deployment.  You may view, `vw-top-errors` as an **"online learning anomaly detector"** (Credit: Ben Gimpert).
 
 ### How to improve models by breaking them<br> _(an induced over-fitting demonstration)_
 
