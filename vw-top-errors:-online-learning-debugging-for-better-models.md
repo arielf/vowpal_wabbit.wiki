@@ -1,4 +1,4 @@
-*By:* _Ariel Faigon_, April-June 2014
+*By:* _Ariel Faigon_
 
 ### Introduction
 
