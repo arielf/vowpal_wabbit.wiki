@@ -47,7 +47,7 @@ Here's the critical insight: the technique shown above is a _**general and pract
 
 Here's another example of how useful _debugging the learning process_ can be.  A usefulness that transcends the technique of induced over-fitting.
 
-We run `vw-top-errors` (without appling any _stress-test_ related option) on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes a _future N-day return_.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`. Also note that stock market data is highly random, chaotic, and non-stationary.
+We run `vw-top-errors` (without applying any _stress-test_ related option) on a stock-market (ETF) dataset file called `f5-252-tt.gz`.  This data-set has over 70,000 examples spanning about 300 ETFs over the course of about 1 year. The label encodes a _future N-day return_.  You may find a similar data-set, (albeit older, and less clean) in the `vw` source tree at: `test/train-sets/0002.dat`. Also note that stock market data is highly random, chaotic, and non-stationary.
 
 The `4` and `3` arguments are optional.  `4` is the number of (top N deviant) examples we want to look into, and `3` is the number of top-weighted features in these top examples which we would like to inspect.  They are used here for the sake of output brevity.
 
