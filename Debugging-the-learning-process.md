@@ -104,7 +104,7 @@ Generally, the largest errors happen close to the beginning of training, before 
 
 All 4 examples in this output (out of ~70,000) captured by `vw-top-errors` make the average loss spike in an unusual way. In this case the relative error of each spike is about 20x of the average error.  Looking into these examples helps makes sense of the spikes.  All 4 anomalous examples have *INDL* as the ETF symbol.  *INDL* is a Direxion family, India ETF which is very volatile due to its 3x leverage.  3 of the 4 dates in which large anomalies occur, are consecutive (March 24-26, 2014). Could it be that we have some bad data for *INDL* for these few dates in March 2014?  Checking the data refutes this hypothesis: the data looks correct - and consistent - across sources.  Looking at the INDL chart around March 24-26 reveals something entirely different. It seems like there has been some news (or more likely: early poll results) that affected the India stock market. This news made the *INDL* ETF break out of its range (and downward monthly channel) in an unusual/extreme way.  We now know (but may have not realized then), that India's political landscape was about to change in a dramatic way with the landslide victory of *Narendra Modi* in India's general elections in mid May 2014.
 
-![The 2014 India stock market breakout (The Narendra Modi effect)](https://imgur.com/a/tBV0Xhf)
+![The India stock-market early 2014 break-out](https://imgur.com/a/tBV0Xhf)
 
 The INDL breakout detected by `vw-top-errors` had turned out to be a genuine precursor to a much larger move up, about a month and a half later, once the new India political reality became a broader common knowledge.
 
