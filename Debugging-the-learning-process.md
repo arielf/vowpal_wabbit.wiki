@@ -12,7 +12,7 @@ The open-source project [**vowpal-wabbit**](https://github.com/JohnLangford/vowp
 
 The standard practice in machine learning is to focus on **_end results_** (average loss, accuracy, precision, recall, various AUCs, F-measure etc.). This practice completely overlooks the **_process_** by which a learner converges on the end results. I claim that the process matters. **_How the learner converges on the final result is no less important than the end-result_**.
 
-Moreover, I'll try to show below, that insights gained from the learning process, can directly point to **_practical and simple ways to improve models_** and in some cases provide significant insights into what we're trying to learn. 
+Moreover, I'll try to show below, that insights gained from the learning process, can directly point to **_practical and simple ways to improve models_** and in some cases provide significant insights into what we're trying to learn.
 
 #### A superior way to train?
 
@@ -104,12 +104,12 @@ Generally, the largest errors happen close to the beginning of training, before 
 
 All 4 examples in this output (out of ~70,000) captured by `vw-top-errors` make the average loss spike in an unusual way. In this case the relative error of each spike is about 20x of the average error.  Looking into these examples helps makes sense of the spikes.  All 4 anomalous examples have *INDL* as the ETF symbol.  *INDL* is a Direxion family, India ETF which is very volatile due to its 3x leverage.  3 of the 4 dates in which large anomalies occur, are consecutive (March 24-26, 2014). Could it be that we have some bad data for *INDL* for these few dates in March 2014?  Checking the data refutes this hypothesis: the data looks correct - and consistent - across sources.  Looking at the INDL chart around March 24-26 reveals something entirely different. It seems like there has been some news (or more likely: early poll results) that affected the India stock market. This news made the *INDL* ETF break out of its range (and downward monthly channel) in an unusual/extreme way.  We now know (but may have not realized then), that India's political landscape was about to change in a dramatic way with the landslide victory of *Narendra Modi* in India's general elections in mid May 2014.
 
-![The India stock-market early 2014 break-out](https://imgur.com/a/tBV0Xhf)
+![The India stock-market early 2014 break-out](INDL-2011-2015-breakout.png)
 
 The INDL breakout detected by `vw-top-errors` had turned out to be a genuine precursor to a much larger move up, about a month and a half later, once the new India political reality became a broader common knowledge.
 
 Further drilling into the feature-level, we can see that one feature in the learned model `f^t40` stands head and shoulders above the rest in importance. `f^t40` is the #1 suspect for the loss increases.  Knowing our data-set we figure than the 40-day trend of INDL has been broken.  The India stock market seems to have switched from a long or intermediate down-trend, to an up-trend.
- 
+
 So, in this particular case, unlike in the spam example above, we have a genuine, and notable, case of non-stationary data, which we don't want to discount.
 
 This is exactly what `vw-top-errors` was designed for.  It tells us what "doesn't look normal", and by extension what should we look into.  If the data, or our feature choices, are bad - we can fix them. If the changes are genuine and meaningful, we can try to further understand why - leading us to new and significant insights.
