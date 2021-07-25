@@ -110,6 +110,8 @@ The INDL breakout detected by `vw-top-errors` had turned out to be a genuine pre
 
 Further drilling into the feature-level, we can see that one feature in the learned model `f^t40` stands head and shoulders above the rest in importance. `f^t40` is the #1 suspect for the loss increases.  Knowing our data-set we figure than the 40-day trend of INDL has been broken.  The India stock market seems to have switched from a long or intermediate down-trend, to an up-trend.
 
+Perhaps even more intriguing, is the fact that the first notable error spike in INDL was detected over 4 months earlier, in Nov 2013 (2013-11-05). It was an early precursor for the final 3-day anomaly breakout confirmation in March 2014.
+
 So, in this particular case, unlike in the spam example above, we have a genuine, and notable, case of non-stationary data, which we don't want to discount.
 
 This is exactly what `vw-top-errors` was designed for.  It tells us what "doesn't look normal", and by extension what should we look into.  If the data, or our feature choices, are bad - we can fix them. If the changes are genuine and meaningful, we can try to further understand why - leading us to new and significant insights.
